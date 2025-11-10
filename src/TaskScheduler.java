@@ -6,7 +6,7 @@ import java.util.*;
  */
 public class TaskScheduler {
     private PriorityQueue<Task> taskQueue;
-    
+
     /**
      * Constructor - Initialize the PriorityQueue with your custom Comparator
      * STUDENT TODO: Create a Comparator that orders tasks by:
@@ -17,36 +17,28 @@ public class TaskScheduler {
     public TaskScheduler() {
         // TODO: Initialize taskQueue with a custom Comparator
         // Hint: You'll need to compare multiple fields in sequence
-        
-        taskQueue = new PriorityQueue<>(new Comparator<Task>() {
-            @Override
-            public int compare(Task t1, Task t2) {
-                // TODO: Implement comparison logic here
-                // Step 1: Compare priority levels (lower is higher priority)
-                // Step 2: If priority is equal, compare estimated minutes (shorter first)
-                // Step 3: If both are equal, compare task names alphabetically
-                return 0; // REPLACE THIS
-            }
-        });
+
+        taskQueue = new PriorityQueue<>(new TaskComparator());
     }
-    
+
     /**
      * Adds a task to the scheduler
      * @param t Task to add
      */
     public void addTask(Task t) {
         // TODO: Add the task to the priority queue
+        taskQueue.add(t);
     }
-    
+
     /**
      * Gets and removes the next highest priority task
      * @return The next task, or null if queue is empty
      */
     public Task getNextTask() {
         // TODO: Remove and return the highest priority task
-        return null; // REPLACE THIS
+        return taskQueue.poll();// REPLACE THIS
     }
-    
+
     /**
      * Gets the next n tasks without removing them
      * @param n Number of tasks to retrieve
@@ -56,28 +48,35 @@ public class TaskScheduler {
         // TODO: Return the next n tasks without removing them from the queue
         // Hint: You'll need to create a temporary copy of the queue
         List<Task> tasks = new ArrayList<>();
-        
+        int count = 0;
+        for(Task t: taskQueue) {
+            if (count <=n) {
+                tasks.add(t);
+                count++;
+            }
+        }
+
         // Your implementation here
-        
+
         return tasks;
     }
-    
+
     /**
      * Completes (removes) the highest priority task
      */
     public void completeTask() {
         // TODO: Remove the highest priority task
+        taskQueue.remove();
     }
-    
+
     /**
      * Returns the number of remaining tasks
      * @return Number of tasks in queue
      */
     public int getRemainingTasks() {
-        // TODO: Return the size of the queue
-        return 0; // REPLACE THIS
+        return taskQueue.size();
     }
-    
+
     /**
      * Gets all tasks in priority order (for display purposes)
      * This creates a copy to avoid modifying the original queue

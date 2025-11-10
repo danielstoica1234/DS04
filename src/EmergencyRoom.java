@@ -18,14 +18,7 @@ public class EmergencyRoom {
         // Hint: You can use a lambda expression or create a separate Comparator class
         // Example structure: new PriorityQueue<>((p1, p2) -> { /* your comparison logic */ })
         
-        patientQueue = new PriorityQueue<>(new Comparator<Patient>() {
-            @Override
-            public int compare(Patient p1, Patient p2) {
-                // TODO: Implement comparison logic here
-                // Step 1: Compare severity levels (lower is higher priority)
-                // Step 2: If severity is equal, compare arrival times (earlier is higher priority)
-                return 0; // REPLACE THIS
-            }
+        patientQueue = new PriorityQueue<>(new PatientComparator() {
         });
     }
     
@@ -35,6 +28,7 @@ public class EmergencyRoom {
      */
     public void admitPatient(Patient p) {
         // TODO: Add the patient to the priority queue
+        patientQueue.add(p);
     }
     
     /**
@@ -44,7 +38,10 @@ public class EmergencyRoom {
     public Patient treatNextPatient() {
         // TODO: Remove and return the highest priority patient
         // Hint: What PriorityQueue method removes and returns the head?
-        return null; // REPLACE THIS
+        if(patientQueue.isEmpty()) {
+            return null;
+        }
+        return patientQueue.poll();
     }
     
     /**
@@ -53,7 +50,7 @@ public class EmergencyRoom {
      */
     public int getWaitingPatients() {
         // TODO: Return the size of the queue
-        return 0; // REPLACE THIS
+        return patientQueue.size();
     }
     
     /**
@@ -63,7 +60,10 @@ public class EmergencyRoom {
     public Patient peekNextPatient() {
         // TODO: Return the head of the queue without removing it
         // Hint: What PriorityQueue method lets you view the head?
-        return null; // REPLACE THIS
+        if(patientQueue.isEmpty()) {
+            return null;
+        }
+        return patientQueue.peek();
     }
     
     /**
